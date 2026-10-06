@@ -1,0 +1,9 @@
+# 部署到 Cloudflare Workers 静态资产时排除以下文件
+.git/
+.github/
+.wrangler/
+备份backup2026-8-11/
+.gitignore
+README.md
+wrangler.toml
+.assetsignore
