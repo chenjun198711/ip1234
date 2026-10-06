@@ -271,6 +271,16 @@ main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; paddin
 .raw-head button { border: 1px solid var(--line); border-radius: 6px; background: var(--panel-soft); color: var(--muted); padding: 5px 8px; font-size: 8px; cursor: pointer; }
 .raw-panel pre { max-height: 370px; overflow: auto; margin: 0; padding: 20px; color: #a7e8cd; background: rgba(2, 12, 9, 0.38); font: 10px/1.7 ui-monospace, monospace; }
 
+/* ===== 站长推荐 VPS ===== */
+.vps-panel { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.vps-head { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.vps-head h2 { margin: 0; text-align: left; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.vps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
+.vps-card { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; min-height: 72px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-soft); text-decoration: none; transition: 0.2s ease; }
+.vps-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.vps-card strong { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+.vps-card small { color: var(--muted); font-size: 9px; font-weight: 650; line-height: 1.55; }
+
 footer { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; min-height: 116px; padding: 28px 20px 40px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted-2); }
 .footer-brand { justify-self: center; }
 .footer-brand .brand-mark { width: 30px; height: 30px; border-radius: 8px; font-size: 15px; }
@@ -432,6 +442,7 @@ footer > a:hover { color: var(--green); }
   .latency-dot { width: 6px; height: 6px; }
   .latency-dots { gap: 3px; }
   .latency-time { width: 44px; font-size: 11px; }
+  .vps-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
