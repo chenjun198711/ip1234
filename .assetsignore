@@ -9,3 +9,6 @@ README.md
 wrangler.toml
 worker.js
 .assetsignore
+.trae-html-share-packages/
+.screenshots/
+*.zip
