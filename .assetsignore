@@ -3,7 +3,9 @@
 .github/
 .wrangler/
 备份backup2026-8-11/
+备份backup2026-10-6/
 .gitignore
 README.md
 wrangler.toml
+worker.js
 .assetsignore

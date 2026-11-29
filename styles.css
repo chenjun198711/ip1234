@@ -281,6 +281,16 @@ main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; paddin
 .vps-card strong { color: var(--green); font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
 .vps-card small { color: var(--muted); font-size: 9px; font-weight: 650; line-height: 1.55; }
 
+/* ===== 常见问题 ===== */
+.faq-panel { margin-top: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.faq-list { display: grid; gap: 10px; padding: 14px; }
+.faq-item { border: 1px solid var(--line); border-radius: 11px; background: var(--panel-soft); padding: 14px 16px; }
+.faq-item summary { display: flex; justify-content: space-between; gap: 12px; list-style: none; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; color: var(--green); font-weight: 800; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
 footer { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; min-height: 116px; padding: 28px 20px 40px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted-2); }
 .footer-brand { justify-self: center; }
 .footer-brand .brand-mark { width: 30px; height: 30px; border-radius: 8px; font-size: 15px; }
@@ -291,6 +301,8 @@ footer p { margin: 0; font-size: 9px; text-align: center; }
 .footer-nav { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 .footer-nav a { text-decoration: none; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; }
 .footer-nav a:hover { color: var(--green); }
+.footer-nav button { border: 0; padding: 0; background: none; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; }
+.footer-nav button:hover { color: var(--green); }
 .footer-copy { font-size: 9px; opacity: 0.7; }
 footer > a { justify-self: end; text-decoration: none; color: var(--muted); font-size: 9px; }
 footer > a:hover { color: var(--green); }
@@ -331,6 +343,7 @@ footer > a:hover { color: var(--green); }
 
 .ipview-tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
 .ipview-tab { position: relative; padding: 10px 16px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s ease; }
+a.ipview-tab { display: inline-block; text-decoration: none; }
 .ipview-tab::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: transparent; transition: 0.2s ease; }
 .ipview-tab:hover { color: var(--text); }
 .ipview-tab.active { color: var(--green); }

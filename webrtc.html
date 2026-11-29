@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebRTC 泄露检测 — 检查浏览器真实出口 IP | IP1234</title>
+  <meta name="description" content="WebRTC 泄露检测读取浏览器 ICE 候选中暴露的本地与公网地址，并与 Cloudflare 检测到的出口 IP 对比，判断代理或 VPN 环境下是否存在真实 IP 泄露。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ip1234.cc/webrtc">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IP1234">
+  <meta property="og:title" content="WebRTC 泄露检测 — 检查浏览器真实出口 IP">
+  <meta property="og:description" content="读取 ICE 候选地址并与公网出口对比，判断是否存在 WebRTC 真实 IP 泄露。">
+  <meta property="og:url" content="https://ip1234.cc/webrtc">
+  <meta property="og:image" content="https://ip1234.cc/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="IP1234 首页">
+        <span class="brand-mark">I</span>
+        <span><strong>IP1234</strong><small>NETWORK INTELLIGENCE</small></span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="/">IP 查询</a>
+        <a href="/routing">网站分流</a>
+        <a class="is-current" href="/webrtc">WebRTC 泄露</a>
+        <a href="/ping">网站延迟</a>
+        <a href="/dns">DNS 泄露</a>
+      </nav>
+    </header>
+
+    <main class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>WebRTC 泄露检测</span></nav>
+      <div class="article-hero">
+        <div class="article-eyebrow">WEBRTC LEAK CHECK</div>
+        <h1>WebRTC 泄露检测：浏览器会不会暴露真实 IP</h1>
+        <p class="lead">WebRTC 为了建立点对点连接，会收集本机网络地址。如果浏览器或代理配置不当时，这些地址可能绕过代理直接暴露。这个检测把 ICE 候选中的地址与公网出口放在一起对比。</p>
+      </div>
+
+      <article class="article-body">
+        <h2>WebRTC 如何拿到 IP</h2>
+        <p>WebRTC 使用 ICE 机制收集候选地址，包括本机网卡地址、经过 NAT 映射后的公网地址，以及通过 STUN 服务器发现的出口地址。浏览器把这些候选交给网页脚本，用于协商连接。正常情况下，这些信息用于建立音视频通话；但在代理或 VPN 场景下，它们也可能泄露你希望隐藏的真实网络路径。</p>
+
+        <h2>检测做了什么</h2>
+        <p>页面创建一个仅用于收集候选的 RTCPeerConnection，读取 ICE candidate 中的 IP，同时通过 Cloudflare trace 获取当前公网出口 IP，然后把两组地址并列展示。</p>
+        <ul>
+          <li>ICE 候选里出现公网 IP，且与出口 IP 不一致时，值得进一步排查。</li>
+          <li>只出现内网地址（如 192.168.x.x、10.x.x.x），通常属于局域网地址，风险相对有限。</li>
+          <li>现代浏览器会用 mDNS 随机主机名隐藏本地地址，看不到内网 IP 并不代表检测失败。</li>
+        </ul>
+
+        <h2>哪些情况容易泄露</h2>
+        <ul>
+          <li>浏览器代理只覆盖 HTTP，未覆盖 UDP 或 STUN 流量。</li>
+          <li>系统存在多个网卡、虚拟机网卡或双栈网络，候选地址来源复杂。</li>
+          <li>使用扩展或分应用代理，WebRTC 流量没有进入代理隧道。</li>
+          <li>浏览器策略允许 WebRTC 绕过代理，且未限制候选地址类型。</li>
+        </ul>
+
+        <h2>如何降低暴露</h2>
+        <p>可以在浏览器设置中限制 WebRTC 的 IP 处理策略，或使用支持 UDP 转发的全局代理。企业环境还可以通过策略统一关闭非必要的 WebRTC 能力。关闭后音视频通话可能受影响，需要按实际使用场景取舍。</p>
+
+        <h2>结果局限</h2>
+        <p>不同浏览器、不同版本对候选地址的暴露策略并不一致，检测结果不能等同于完整的隐私审计。它更适合用来快速确认：当前浏览器在代理环境下是否仍然直接暴露了公网地址。</p>
+
+        <div class="article-cta">
+          <p>检查当前浏览器是否暴露了真实出口？</p>
+          <a href="/?tab=webrtc">打开 WebRTC 泄露检测 →</a>
+        </div>
+        <p class="article-note">检测在浏览器本地完成，不上传候选地址，也不记录查询历史。</p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand"><span class="brand-mark">I</span><span><strong>IP1234</strong><small>Know your network edge.</small></span></div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">IP 查询</a>
+        <a href="/routing">网站分流</a>
+        <a href="/webrtc">WebRTC 泄露</a>
+        <a href="/ping">网站延迟</a>
+        <a href="/dns">DNS 泄露</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
+    </footer>
+  </div>
+</body>
+</html>

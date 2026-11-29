@@ -1,11 +1,39 @@
 User-agent: *
 Allow: /
 
-# 禁止抓取无需索引的静态资源
-Disallow: /og.jpg
+# 显式放行主流 AI 搜索 / 引用爬虫
+User-agent: OAI-SearchBot
+Allow: /
 
-# 搜索引擎爬虫延迟
-Crawl-delay: 1
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
 
 # Sitemap
 Sitemap: https://ip1234.cc/sitemap.xml

@@ -33,7 +33,6 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:locale:alternate" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -109,6 +108,62 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "IP 查询结果准确吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "结果来自第三方 IP 数据库，国家与城市级定位通常可靠，但街道级坐标只是估算，不能用于精确定位或个人身份判断。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "网站会记录我的查询 IP 吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。查询由浏览器直接发往数据源，本站不建立账户，不写入服务端查询日志，查询历史仅保存在浏览器本地。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支持 IPv6 吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支持。可以查询标准 IPv4 与 IPv6 地址，也会显示当前网络的 IPv4 或 IPv6 出口。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "WebRTC 泄露检测和 DNS 泄露检测有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WebRTC 检测关注浏览器直连时暴露的本地或公网地址，DNS 检测关注域名解析请求实际从哪个出口发出，两者检查的路径不同。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "网站延迟测试为什么和 ping 命令结果不同？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "浏览器只能通过 HTTP 请求测量应用层耗时，包含 DNS、TCP、TLS 与服务器处理，因此通常高于 ICMP ping，但更接近实际网页访问体验。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "这些检测能替代专业风控吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不能。结果适合个人网络自查与连通性排查，不能替代专业风控、执法取证或运营商级诊断。"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="site-shell">
@@ -158,11 +213,11 @@
         </div>
 
         <div class="ipview-tabs" role="tablist">
-          <button class="ipview-tab active" role="tab" data-tab="ipquery">IP 查询</button>
-          <button class="ipview-tab" role="tab" data-tab="routing">网站分流</button>
-          <button class="ipview-tab" role="tab" data-tab="webrtc">WebRTC 泄露</button>
-          <button class="ipview-tab" role="tab" data-tab="latency">网站延迟测试</button>
-          <button class="ipview-tab" role="tab" data-tab="dnsleak">DNS 泄露查询</button>
+          <a class="ipview-tab active" role="tab" aria-selected="true" href="/" data-tab="ipquery" data-title="IP1234 — IP 地址查询 · WebRTC 泄露检测 · DNS 泄露检测 · 网站延迟测试">IP 查询</a>
+          <a class="ipview-tab" role="tab" aria-selected="false" href="/routing" data-tab="routing" data-title="网站分流检测 — DNS 解析路径与 IP 归属地 | IP1234">网站分流</a>
+          <a class="ipview-tab" role="tab" aria-selected="false" href="/webrtc" data-tab="webrtc" data-title="WebRTC 泄露检测 — 检查浏览器真实出口 IP | IP1234">WebRTC 泄露</a>
+          <a class="ipview-tab" role="tab" aria-selected="false" href="/ping" data-tab="latency" data-title="网站延迟测试 — 多轮 HTTP 采样测连通质量 | IP1234">网站延迟测试</a>
+          <a class="ipview-tab" role="tab" aria-selected="false" href="/dns" data-tab="dnsleak" data-title="DNS 泄露检测 — 解析请求走了哪个出口 | IP1234">DNS 泄露查询</a>
         </div>
 
         <div class="ipview-body">
@@ -331,6 +386,36 @@
           <a class="vps-card" href="https://vpsjh.com/" target="_blank" rel="nofollow sponsored noopener"><strong>VPS聚合站</strong><small>聚合了260余家VPS商家</small></a>
         </div>
       </section>
+
+      <section class="faq-panel" aria-labelledby="faqTitle">
+        <div class="vps-head"><h2 id="faqTitle">常见问题</h2></div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>IP 查询结果准确吗？</summary>
+            <p>结果来自第三方 IP 数据库，国家与城市级定位通常可靠，但街道级坐标只是估算，不能用于精确定位或个人身份判断。</p>
+          </details>
+          <details class="faq-item">
+            <summary>网站会记录我的查询 IP 吗？</summary>
+            <p>不会。查询由浏览器直接发往数据源，本站不建立账户，不写入服务端查询日志，查询历史仅保存在浏览器本地。</p>
+          </details>
+          <details class="faq-item">
+            <summary>支持 IPv6 吗？</summary>
+            <p>支持。可以查询标准 IPv4 与 IPv6 地址，也会显示当前网络的 IPv4 或 IPv6 出口。</p>
+          </details>
+          <details class="faq-item">
+            <summary>WebRTC 泄露检测和 DNS 泄露检测有什么区别？</summary>
+            <p>WebRTC 检测关注浏览器直连时暴露的本地或公网地址，DNS 检测关注域名解析请求实际从哪个出口发出，两者检查的路径不同。</p>
+          </details>
+          <details class="faq-item">
+            <summary>网站延迟测试为什么和 ping 命令结果不同？</summary>
+            <p>浏览器只能通过 HTTP 请求测量应用层耗时，包含 DNS、TCP、TLS 与服务器处理，因此通常高于 ICMP ping，但更接近实际网页访问体验。</p>
+          </details>
+          <details class="faq-item">
+            <summary>这些检测能替代专业风控吗？</summary>
+            <p>不能。结果适合个人网络自查与连通性排查，不能替代专业风控、执法取证或运营商级诊断。</p>
+          </details>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -342,7 +427,7 @@
         <a href="#overview">IP 概览</a>
         <a href="#network">网络画像</a>
         <a href="#device">设备环境</a>
-        <a href="#" id="aboutLinkFooter">关于</a>
+        <button type="button" class="footer-link" id="aboutLinkFooter">关于</button>
       </nav>
       <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
     </footer>
@@ -475,14 +560,17 @@
   }
 
   async function fetchIP(ip, manual = false) {
+    const controller = new AbortController();
     if (manual) {
-      state.controller?.abort(); state.controller = new AbortController();
+      state.controller?.abort(); state.controller = controller;
       $("searchButton").disabled = true; $("searchButton").innerHTML = '<span class="spinner"></span> 查询中';
       showHelper("");
     } else { $("currentSkeleton").hidden = false; $("currentContent").hidden = true; }
+    let timedOut = false;
+    const timeoutId = setTimeout(() => { timedOut = true; controller.abort(); }, 8000);
     try {
       const url = ip ? `${API_ROOT}/${encodeURIComponent(ip)}/json/` : `${API_ROOT}/json/`;
-      const response = await fetch(url, { signal: manual ? state.controller.signal : undefined });
+      const response = await fetch(url, { signal: controller.signal });
       if (!response.ok) throw new Error(response.status === 429 ? "查询过于频繁，请稍后再试" : `查询服务暂时不可用（${response.status}）`);
       const data = await response.json();
       if (data.error || !data.ip) throw new Error(data.reason || "没有找到这个 IP 地址");
@@ -492,9 +580,13 @@
       } else { state.current = data; window.__ip1234Current = data; renderCurrent(data); }
       renderActive(state.result || state.current);
     } catch (error) {
-      if (error.name === "AbortError") return;
+      if (error.name === "AbortError") {
+        if (timedOut) showHelper(manual ? "查询超时，请稍后重试" : "当前 IP 获取超时，请稍后重试", true);
+        return;
+      }
       showHelper(manual ? error.message : `当前 IP 获取失败：${error.message}`, true);
     } finally {
+      clearTimeout(timeoutId);
       if (manual) { $("searchButton").disabled = false; $("searchButton").innerHTML = '开始查询 <span>↗</span>'; }
     }
   }
@@ -591,17 +683,46 @@
   $("hideCnIsp").addEventListener("change", (e) => { privacy.hideCnIsp = e.target.checked; rerenderAll(); });
 
   /* ---------- Tab 切换 ---------- */
-  document.querySelectorAll(".ipview-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".ipview-tab").forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      const target = tab.dataset.tab;
-      document.querySelectorAll(".ipview-panel").forEach(p => {
-        p.classList.toggle("active", p.id === `panel-${target}`);
-        p.hidden = p.id !== `panel-${target}`;
-      });
+  const tabTitle = document.title;
+  const tabLinks = Array.from(document.querySelectorAll(".ipview-tab"));
+  function activateTab(tab, updateUrl) {
+    if (!tab) return;
+    tabLinks.forEach(t => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    const target = tab.dataset.tab;
+    document.querySelectorAll(".ipview-panel").forEach(p => {
+      const active = p.id === `panel-${target}`;
+      p.classList.toggle("active", active);
+      p.hidden = !active;
+    });
+    document.title = tab.dataset.title || tabTitle;
+    if (updateUrl) history.pushState({ tab: target }, "", tab.getAttribute("href"));
+  }
+  tabLinks.forEach(tab => {
+    tab.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      activateTab(tab, true);
     });
   });
+  const TAB_FROM_PATH = { "/": "ipquery", "/index.html": "ipquery", "/routing": "routing", "/webrtc": "webrtc", "/ping": "latency", "/dns": "dnsleak" };
+  function tabFromLocation() {
+    const fromQuery = new URLSearchParams(location.search).get("tab");
+    if (fromQuery && tabLinks.some(t => t.dataset.tab === fromQuery)) return fromQuery;
+    return TAB_FROM_PATH[location.pathname] || "ipquery";
+  }
+  window.addEventListener("popstate", () => {
+    const tab = tabLinks.find(t => t.dataset.tab === tabFromLocation());
+    if (tab) activateTab(tab, false);
+  });
+  const initialTab = tabFromLocation();
+  if (initialTab !== "ipquery") {
+    const tab = tabLinks.find(t => t.dataset.tab === initialTab);
+    if (tab) { activateTab(tab, false); document.getElementById("ipviewTools")?.scrollIntoView({ block: "start" }); }
+  }
 
   /* ---------- 工具函数 ---------- */
   async function fetchWithTimeout(url, options = {}, ms = 8000) {
@@ -1297,10 +1418,10 @@
   }
 
   async function fetchJsonWithFallback(url, timeout = 10000) {
-    /* 优先直连，失败后通过 Cloudflare Pages Function 反代 */
+    /* 优先通过 Worker 反代，失败后直连 */
     const urls = [
-      url,
       `/api/proxy?url=${encodeURIComponent(url)}`,
+      url,
     ];
     for (const u of urls) {
       try {
@@ -1312,10 +1433,10 @@
   }
 
   async function fetchTextWithFallback(url, timeout = 10000) {
-    /* 优先直连，失败后通过 Cloudflare Pages Function 反代 */
+    /* 优先通过 Worker 反代，失败后直连 */
     const urls = [
-      url,
       `/api/proxy?url=${encodeURIComponent(url)}`,
+      url,
     ];
     for (const u of urls) {
       try {

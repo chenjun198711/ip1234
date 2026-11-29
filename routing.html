@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网站分流检测 — DNS 解析路径与 IP 归属地 | IP1234</title>
+  <meta name="description" content="网站分流检测通过 DNS over HTTPS 解析目标网站，比较不同网站返回的 IP 与归属地，帮助你观察 DNS 分流、CDN 调度与地理路由差异。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ip1234.cc/routing">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IP1234">
+  <meta property="og:title" content="网站分流检测 — DNS 解析路径与 IP 归属地">
+  <meta property="og:description" content="比较不同网站返回的 IP 与归属地，观察 DNS 分流与 CDN 调度差异。">
+  <meta property="og:url" content="https://ip1234.cc/routing">
+  <meta property="og:image" content="https://ip1234.cc/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="IP1234 首页">
+        <span class="brand-mark">I</span>
+        <span><strong>IP1234</strong><small>NETWORK INTELLIGENCE</small></span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="/">IP 查询</a>
+        <a class="is-current" href="/routing">网站分流</a>
+        <a href="/webrtc">WebRTC 泄露</a>
+        <a href="/ping">网站延迟</a>
+        <a href="/dns">DNS 泄露</a>
+      </nav>
+    </header>
+
+    <main class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>网站分流检测</span></nav>
+      <div class="article-hero">
+        <div class="article-eyebrow">DNS ROUTING CHECK</div>
+        <h1>网站分流检测：看清不同网站走哪条路</h1>
+        <p class="lead">同一个网络访问不同网站时，DNS 可能返回完全不同地区的 IP。网站分流检测把解析结果和归属地摆在一起，帮助你判断当前的解析路径是否符合预期。</p>
+      </div>
+
+      <article class="article-body">
+        <h2>什么是网站分流</h2>
+        <p>分流指的是同一个网络对不同域名采用不同的解析或转发策略。常见做法包括按域名把流量交给不同的 DNS、按地区返回不同的 CDN 节点，或者让部分域名走代理、部分域名直连。分流本身不是问题，问题在于它经常是隐式的：你以为所有网站都走同一条出口，实际并不是。</p>
+
+        <h2>检测方法</h2>
+        <p>页面会通过 DNS over HTTPS 查询一组常用网站的 A 记录，再结合 IP 归属地与 ASN 信息展示解析结果。整个过程由浏览器直接发起，不经过本站服务器。</p>
+        <ul>
+          <li>解析域名，拿到当前网络实际返回的 IP。</li>
+          <li>识别 IP 所属地区、运营商与自治系统。</li>
+          <li>把多个网站的结果并列，观察是否存在明显的地区或线路差异。</li>
+        </ul>
+
+        <h2>结果怎么看</h2>
+        <p>大型网站通常使用 CDN，同一域名在不同网络下返回不同节点是正常现象。更有参考价值的是同一批网站之间是否出现异常分裂：例如部分国内网站解析到境外 IP，或常用站点解析到与你所在地完全不符的地区。若结果与你的代理规则一致，说明分流按预期生效。</p>
+        <p>需要注意，解析结果只代表 DNS 返回的地址，不代表最终连接一定落到该地址。CDN 还可能在 HTTP 层做二次调度，因此检测结果应结合实际访问体验判断。</p>
+
+        <h2>常见误区</h2>
+        <ul>
+          <li><strong>解析到境外 IP 不等于一定走了代理</strong>，可能只是该站点使用了境外 CDN。</li>
+          <li><strong>不同网站结果不同不等于配置错误</strong>，很多分流规则本来就按域名区分。</li>
+          <li><strong>检测不到某个网站</strong>，可能是该域名没有 A 记录、被本地 DNS 拦截，或 DoH 请求失败。</li>
+        </ul>
+
+        <h2>隐私说明</h2>
+        <p>解析请求在浏览器本地发出，本站不建立账户，也不记录查询内容与查询历史。页面展示结果仅供个人排查使用。</p>
+
+        <div class="article-cta">
+          <p>想看看当前网络的真实解析路径？</p>
+          <a href="/?tab=routing">打开网站分流检测 →</a>
+        </div>
+        <p class="article-note">检测结果基于 DNS 与 IP 数据库估算，不能替代运营商级诊断或专业风控结论。</p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand"><span class="brand-mark">I</span><span><strong>IP1234</strong><small>Know your network edge.</small></span></div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">IP 查询</a>
+        <a href="/routing">网站分流</a>
+        <a href="/webrtc">WebRTC 泄露</a>
+        <a href="/ping">网站延迟</a>
+        <a href="/dns">DNS 泄露</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
+    </footer>
+  </div>
+</body>
+</html>

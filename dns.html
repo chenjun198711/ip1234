@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS 泄露检测 — 解析请求走了哪个出口 | IP1234</title>
+  <meta name="description" content="DNS 泄露检测通过 Cloudflare trace 与随机子域查询，判断 DNS 解析请求实际从哪个网络出口发出，帮助你发现代理或 VPN 环境下的解析泄露。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ip1234.cc/dns">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IP1234">
+  <meta property="og:title" content="DNS 泄露检测 — 解析请求走了哪个出口">
+  <meta property="og:description" content="判断 DNS 解析请求实际从哪个网络出口发出，发现代理环境下的解析泄露。">
+  <meta property="og:url" content="https://ip1234.cc/dns">
+  <meta property="og:image" content="https://ip1234.cc/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="IP1234 首页">
+        <span class="brand-mark">I</span>
+        <span><strong>IP1234</strong><small>NETWORK INTELLIGENCE</small></span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="/">IP 查询</a>
+        <a href="/routing">网站分流</a>
+        <a href="/webrtc">WebRTC 泄露</a>
+        <a href="/ping">网站延迟</a>
+        <a class="is-current" href="/dns">DNS 泄露</a>
+      </nav>
+    </header>
+
+    <main class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="/">首页</a><span>/</span><span>DNS 泄露检测</span></nav>
+      <div class="article-hero">
+        <div class="article-eyebrow">DNS LEAK CHECK</div>
+        <h1>DNS 泄露检测：解析请求到底走了哪里</h1>
+        <p class="lead">网页流量走了代理，不代表域名解析也走了代理。DNS 泄露检测关注的是解析请求的出口，而不是网页本身的连接，这两者经常不一致。</p>
+      </div>
+
+      <article class="article-body">
+        <h2>什么是 DNS 泄露</h2>
+        <p>当你访问一个域名时，系统需要先把它解析成 IP。如果解析请求由本地运营商 DNS 发出，而不是经由代理隧道，那么即使网页内容走了代理，你的运营商仍然能看到你访问了哪些域名。这种解析路径与流量路径不一致的情况，通常被称为 DNS 泄露。</p>
+
+        <h2>检测原理</h2>
+        <p>页面先通过 Cloudflare trace 获取当前出口 IP 与地区，再尝试使用随机子域触发一次独立的 DNS 查询，观察解析请求最终从哪个出口被记录。两条路径拿到的基础信息会被放在一起对比。</p>
+        <ul>
+          <li>出口 IP 与解析出口一致，说明解析和流量大致走在同一条路径上。</li>
+          <li>出口 IP 与解析出口明显不同，说明解析可能仍然走本地网络。</li>
+          <li>无法拿到解析出口时，检测会退化为仅展示 Cloudflare 观察到的出口信息。</li>
+        </ul>
+
+        <h2>常见原因</h2>
+        <ul>
+          <li>系统 DNS 仍是运营商地址，代理只接管了 TCP 流量。</li>
+          <li>浏览器启用了安全 DNS，但代理软件没有接管 DoH 请求。</li>
+          <li>分流规则把解析请求放行到直连，而网页流量走了代理。</li>
+          <li>路由器或运营商强制使用指定 DNS，覆盖了本机设置。</li>
+        </ul>
+
+        <h2>如何处理</h2>
+        <p>优先让 DNS 与流量走同一条出口：在代理软件中开启 DNS 转发或 Fake-IP 模式，或把系统 DNS 改为可信的加密解析服务。修改后重新检测，确认解析出口与网页出口是否一致。企业网络还应检查路由器下发的 DNS 配置。</p>
+
+        <h2>结果局限</h2>
+        <p>DNS 泄露检测只能观察当前这一次解析路径，不能覆盖所有域名和所有协议。部分网络会对 DNS 做透明劫持，检测结果可能表现为解析出口异常。结果适合用于快速自查，不适合作为完整的隐私结论。</p>
+
+        <div class="article-cta">
+          <p>看看当前网络的解析请求从哪出去？</p>
+          <a href="/?tab=dnsleak">打开 DNS 泄露检测 →</a>
+        </div>
+        <p class="article-note">检测请求由浏览器本地发起，不建立账户，不记录查询历史。</p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand"><span class="brand-mark">I</span><span><strong>IP1234</strong><small>Know your network edge.</small></span></div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">IP 查询</a>
+        <a href="/routing">网站分流</a>
+        <a href="/webrtc">WebRTC 泄露</a>
+        <a href="/ping">网站延迟</a>
+        <a href="/dns">DNS 泄露</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
+    </footer>
+  </div>
+</body>
+</html>

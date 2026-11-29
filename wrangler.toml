@@ -1,5 +1,8 @@
 name = "ip1234"
 compatibility_date = "2026-08-11"
+main = "worker.js"
 
 [assets]
 directory = "."
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
