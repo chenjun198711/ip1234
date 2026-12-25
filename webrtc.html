@@ -3,25 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WebRTC 泄露检测 — 检查浏览器真实出口 IP | IP1234</title>
-  <meta name="description" content="WebRTC 泄露检测读取浏览器 ICE 候选中暴露的本地与公网地址，并与 Cloudflare 检测到的出口 IP 对比，判断代理或 VPN 环境下是否存在真实 IP 泄露。">
+  <title>WebRTC 泄露检测 — 在线检查浏览器真实出口 IP | IP1234</title>
+  <meta name="description" content="免费在线 WebRTC 泄露检测工具，实时读取浏览器 ICE 候选中暴露的本地与公网 IP，并与 Cloudflare 出口 IP 自动比对，快速判断代理或 VPN 环境下是否存在真实 IP 泄露。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ip1234.cc/webrtc">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="IP1234">
-  <meta property="og:title" content="WebRTC 泄露检测 — 检查浏览器真实出口 IP">
-  <meta property="og:description" content="读取 ICE 候选地址并与公网出口对比，判断是否存在 WebRTC 真实 IP 泄露。">
+  <meta property="og:title" content="WebRTC 泄露检测 — 在线检查浏览器真实出口 IP | IP1234">
+  <meta property="og:description" content="实时读取 ICE 候选地址并与公网出口自动比对，判断是否存在 WebRTC 真实 IP 泄露。">
   <meta property="og:url" content="https://ip1234.cc/webrtc">
   <meta property="og:image" content="https://ip1234.cc/og.jpg">
+  <meta property="og:image:alt" content="IP1234 — WebRTC 泄露检测工具">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebRTC 泄露检测 — 在线检查浏览器真实出口 IP | IP1234">
+  <meta name="twitter:description" content="实时读取 ICE 候选地址并与公网出口自动比对，判断是否存在 WebRTC 真实 IP 泄露。">
+  <meta name="twitter:image" content="https://ip1234.cc/og.jpg">
+  <meta name="twitter:image:alt" content="IP1234 — WebRTC 泄露检测工具">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/pages.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "WebRTC 泄露检测：浏览器会不会暴露真实 IP",
+        "description": "实时读取浏览器 ICE 候选中暴露的本地与公网地址，并与 Cloudflare 出口 IP 对比，判断代理或 VPN 环境下是否存在真实 IP 泄露。",
+        "url": "https://ip1234.cc/webrtc",
+        "inLanguage": "zh-CN",
+        "image": "https://ip1234.cc/og.jpg",
+        "dateModified": "2026-12-25",
+        "author": { "@type": "Organization", "name": "IP1234", "url": "https://ip1234.cc/" },
+        "publisher": { "@type": "Organization", "name": "IP1234", "url": "https://ip1234.cc/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ip1234.cc/" },
+          { "@type": "ListItem", "position": 2, "name": "WebRTC 泄露检测", "item": "https://ip1234.cc/webrtc" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body data-tool="webrtc">
   <div class="site-shell">
+    <div class="ambient ambient-one"></div>
     <header class="topbar">
       <a class="brand" href="/" aria-label="IP1234 首页">
         <span class="brand-mark">I</span>
@@ -34,6 +66,9 @@
         <a href="/ping">网站延迟</a>
         <a href="/dns">DNS 泄露</a>
       </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" aria-label="切换明暗主题" title="切换主题">◐</button>
+      </div>
     </header>
 
     <main class="article-main">
@@ -41,8 +76,17 @@
       <div class="article-hero">
         <div class="article-eyebrow">WEBRTC LEAK CHECK</div>
         <h1>WebRTC 泄露检测：浏览器会不会暴露真实 IP</h1>
-        <p class="lead">WebRTC 为了建立点对点连接，会收集本机网络地址。如果浏览器或代理配置不当时，这些地址可能绕过代理直接暴露。这个检测把 ICE 候选中的地址与公网出口放在一起对比。</p>
+        <p class="lead">WebRTC 为了建立点对点连接，会收集本机网络地址。如果浏览器或代理配置不当，这些地址可能绕过代理直接暴露。下方工具会自动比对 ICE 候选地址与公网出口，几秒内给出检测结论。</p>
       </div>
+
+      <section class="subpage-tool-box" aria-label="在线 WebRTC 泄露检测工具">
+        <div class="subpage-tool-head">
+          <h2>实时 WebRTC 泄露检测</h2>
+          <button type="button" class="latency-testall" id="webrtcRefreshBtn">↻ 重新检测</button>
+        </div>
+        <p class="subpage-tool-sub">检测完全在浏览器本地完成，不上传任何 ICE 候选地址，也不记录查询历史。</p>
+        <div class="ipview-list" id="webrtcList"></div>
+      </section>
 
       <article class="article-body">
         <h2>WebRTC 如何拿到 IP</h2>
@@ -65,15 +109,21 @@
         </ul>
 
         <h2>如何降低暴露</h2>
-        <p>可以在浏览器设置中限制 WebRTC 的 IP 处理策略，或使用支持 UDP 转发的全局代理。企业环境还可以通过策略统一关闭非必要的 WebRTC 能力。关闭后音视频通话可能受影响，需要按实际使用场景取舍。</p>
+        <p>可以在浏览器设置中限制 WebRTC 的 IP 处理策略，或使用支持 UDP 转发的全局代理 / TUN 模式。企业环境还可以通过策略统一关闭非必要的 WebRTC 能力。关闭后音视频通话可能受影响，需要按实际使用场景取舍。</p>
 
         <h2>结果局限</h2>
         <p>不同浏览器、不同版本对候选地址的暴露策略并不一致，检测结果不能等同于完整的隐私审计。它更适合用来快速确认：当前浏览器在代理环境下是否仍然直接暴露了公网地址。</p>
 
-        <div class="article-cta">
-          <p>检查当前浏览器是否暴露了真实出口？</p>
-          <a href="/?tab=webrtc">打开 WebRTC 泄露检测 →</a>
-        </div>
+        <section class="related-tools" aria-label="其他检测工具">
+          <h2>继续排查其他网络项目</h2>
+          <div class="related-grid">
+            <a class="related-card" href="/dns"><strong>DNS 泄露检测</strong><small>确认域名解析出口是否绕过代理隧道</small></a>
+            <a class="related-card" href="/routing"><strong>网站分流检测</strong><small>观察不同网站返回 IP 与归属地是否符合分流预期</small></a>
+            <a class="related-card" href="/ping"><strong>网站延迟测试</strong><small>多轮 HTTP 采样评估国内外常用站点连通质量</small></a>
+            <a class="related-card" href="/"><strong>多源公网 IP 查询面板</strong><small>查看 IPv4/IPv6、网络画像、地理位置与设备环境</small></a>
+          </div>
+        </section>
+
         <p class="article-note">检测在浏览器本地完成，不上传候选地址，也不记录查询历史。</p>
       </article>
     </main>
@@ -90,5 +140,6 @@
       <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
     </footer>
   </div>
+  <script src="/subpage-tools.js" defer></script>
 </body>
 </html>

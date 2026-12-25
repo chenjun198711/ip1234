@@ -1,14 +1,14 @@
-# IP1234
+# IP1234 (ip1234.cc)
 
-> IP1234 是免费的网络出口与隐私自查工具站，提供 5 项检测能力。所有检测由浏览器直接发起，不建立账户，也不记录服务端查询日志。
+> IP1234 是免费的网络出口与隐私自查工具站，提供 5 项在线实时检测能力（多源 IP 查询、网站分流检测、WebRTC 泄露检测、DNS 泄露检测、网站延迟测试）。所有检测均在浏览器本地直接发起，不建立账户，也不记录服务端查询日志。
 
-## 免费检测能力
+## 核心在线工具页面（打开即测 + 原理解析）
 
-- IP 查询：识别当前公网 IPv4 / IPv6，展示归属地、运营商、ASN 与网段，也可查询任意标准 IP。
-- 网站分流检测：通过 DNS over HTTPS 解析目标网站，比较不同网站走到的 IP 与归属地，判断解析路径是否存在分流。
-- WebRTC 泄露检测：读取浏览器 ICE 候选中暴露的本地与公网地址，与 Cloudflare 检测到的出口 IP 对比，判断是否存在真实 IP 泄露。
-- DNS 泄露检测：检测 DNS 解析请求实际从哪个出口发出，判断解析路径是否绕过代理或 VPN。
-- 网站延迟测试：对常用网站发起多轮请求采样，取平均值反映 HTTP 连通质量。
+- [IP1234 首页 — 多源公网 IP 查询面板](https://ip1234.cc/): 识别当前公网 IPv4 / IPv6、归属地、ASN 与运营商，支持查询任意标准 IP、网络画像分析与本地设备环境识别。
+- [网站分流检测工具](https://ip1234.cc/routing): 通过 DNS over HTTPS 实时解析 X、ChatGPT、OpenAI、Claude 等站点返回的 IP 与归属地，直观判断代理分流与 CDN 调度。
+- [WebRTC 泄露检测工具](https://ip1234.cc/webrtc): 实时读取浏览器 ICE 候选暴露的本地与公网 IP，并与 Cloudflare 出口 IP 自动对比，判断代理/VPN 环境下是否存在真实 IP 泄露。
+- [DNS 泄露检测工具](https://ip1234.cc/dns): 结合 Cloudflare trace 与随机子域查询，判断 DNS 解析请求实际从哪个出口发出，排查运营商 DNS 抢答或解析泄露。
+- [网站延迟测试工具](https://ip1234.cc/ping): 从浏览器视角对百度、哔哩哔哩、腾讯、Google、GitHub、Cloudflare 发起 12 轮 HTTP 采样，自动剔除最慢峰值并计算平均连通耗时。
 
 ## 隐私特点
 
@@ -17,13 +17,10 @@
 - 查询历史与收藏仅保存在浏览器 localStorage，可随时清空。
 - 地图使用 OpenStreetMap，地理坐标为数据库估算结果，不用于精确定位。
 
-## 页面
+## 机器可读索引
 
-- 首页：https://ip1234.cc/
-- 网站分流检测：https://ip1234.cc/routing
-- WebRTC 泄露检测：https://ip1234.cc/webrtc
-- DNS 泄露检测：https://ip1234.cc/dns
-- 网站延迟测试：https://ip1234.cc/ping
+- [Sitemap](https://ip1234.cc/sitemap.xml)
+- [Robots.txt](https://ip1234.cc/robots.txt)
 
 ## 说明
 

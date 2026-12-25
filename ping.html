@@ -3,25 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>网站延迟测试 — 多轮 HTTP 采样测连通质量 | IP1234</title>
-  <meta name="description" content="网站延迟测试对常用网站发起多轮 HTTP 请求采样，取平均值并剔除异常值，反映浏览器视角下的连通质量，并说明它与 ICMP ping 的区别。">
+  <title>网站延迟测试 — 在线多轮 HTTP 采样测连通质量 | IP1234</title>
+  <meta name="description" content="免费在线网站延迟测试工具，自动对百度、哔哩哔哩、腾讯、Google、GitHub、Cloudflare 发起 12 轮 HTTP 请求采样，剔除异常峰值后计算真实访问延迟。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ip1234.cc/ping">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="IP1234">
-  <meta property="og:title" content="网站延迟测试 — 多轮 HTTP 采样测连通质量">
-  <meta property="og:description" content="从浏览器视角对常用网站做多轮延迟采样，反映真实访问体验。">
+  <meta property="og:title" content="网站延迟测试 — 在线多轮 HTTP 采样测连通质量 | IP1234">
+  <meta property="og:description" content="从浏览器视角对国内外常用网站做 12 轮延迟采样，直观反映真实网页访问速度。">
   <meta property="og:url" content="https://ip1234.cc/ping">
   <meta property="og:image" content="https://ip1234.cc/og.jpg">
+  <meta property="og:image:alt" content="IP1234 — 网站延迟测试工具">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="网站延迟测试 — 在线多轮 HTTP 采样测连通质量 | IP1234">
+  <meta name="twitter:description" content="从浏览器视角对国内外常用网站做 12 轮延迟采样，直观反映真实网页访问速度。">
+  <meta name="twitter:image" content="https://ip1234.cc/og.jpg">
+  <meta name="twitter:image:alt" content="IP1234 — 网站延迟测试工具">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/pages.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "网站延迟测试：浏览器视角的连通质量",
+        "description": "对常用国内外网站发起多轮 HTTP 请求采样，取平均值并剔除异常值，反映浏览器视角下的真实连通质量。",
+        "url": "https://ip1234.cc/ping",
+        "inLanguage": "zh-CN",
+        "image": "https://ip1234.cc/og.jpg",
+        "dateModified": "2026-12-25",
+        "author": { "@type": "Organization", "name": "IP1234", "url": "https://ip1234.cc/" },
+        "publisher": { "@type": "Organization", "name": "IP1234", "url": "https://ip1234.cc/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ip1234.cc/" },
+          { "@type": "ListItem", "position": 2, "name": "网站延迟测试", "item": "https://ip1234.cc/ping" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body data-tool="latency">
   <div class="site-shell">
+    <div class="ambient ambient-one"></div>
     <header class="topbar">
       <a class="brand" href="/" aria-label="IP1234 首页">
         <span class="brand-mark">I</span>
@@ -34,6 +66,9 @@
         <a class="is-current" href="/ping">网站延迟</a>
         <a href="/dns">DNS 泄露</a>
       </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" aria-label="切换明暗主题" title="切换主题">◐</button>
+      </div>
     </header>
 
     <main class="article-main">
@@ -41,12 +76,21 @@
       <div class="article-hero">
         <div class="article-eyebrow">LATENCY TEST</div>
         <h1>网站延迟测试：浏览器视角的连通质量</h1>
-        <p class="lead">同样的网络，不同网站的打开速度可能差很多。网站延迟测试从浏览器实际访问路径出发，对常用站点做多轮采样，帮助你判断问题出在本地、线路还是目标站点。</p>
+        <p class="lead">同样的网络，不同网站的打开速度可能差很多。下方工具会从浏览器实际访问路径出发，对国内外 6 个常用站点自动做 12 轮 HTTP 采样，直观显示连通质量与波动情况。</p>
       </div>
+
+      <section class="subpage-tool-box" aria-label="在线网站延迟测试工具">
+        <div class="subpage-tool-head">
+          <h2>实时网站延迟测试</h2>
+          <button type="button" class="latency-testall" id="latencyTestAll">↻ 测全部</button>
+        </div>
+        <p class="subpage-tool-sub">测试请求由浏览器直接发往目标站点，自动剔除最慢样本，本站不代理也不记录结果。</p>
+        <div class="ipview-list" id="latencyList"></div>
+      </section>
 
       <article class="article-body">
         <h2>测试方法</h2>
-        <p>页面会对每个目标站点重复发起 HTTP 请求，记录每次从发起到收到响应的时间，再去掉最慢的一次并计算平均值。请求使用不读取响应体的方式，尽量减少带宽和内容大小对结果的影响。</p>
+        <p>页面会对每个目标站点重复发起 12 轮 HTTP 请求，记录每次从发起到收到响应的时间，再去掉最慢的一次并计算平均值。请求使用不读取响应体的方式，尽量减少带宽和内容大小对结果的影响。</p>
         <ul>
           <li>每个站点进行多轮采样，避免单次抖动影响判断。</li>
           <li>自动剔除最慢样本，降低偶发丢包或重试带来的偏差。</li>
@@ -70,10 +114,16 @@
         <h2>使用建议</h2>
         <p>尽量在同一网络、同一浏览器状态下对比测试，避免一边下载大文件一边测延迟。若某个站点持续超时，可以先换网络复测，再检查该站点是否在当前网络被限制。浏览器跨域策略会隐藏部分响应细节，因此测试只衡量可达性与耗时，不读取页面内容。</p>
 
-        <div class="article-cta">
-          <p>现在测一下常用网站的连通质量？</p>
-          <a href="/?tab=latency">打开网站延迟测试 →</a>
-        </div>
+        <section class="related-tools" aria-label="其他检测工具">
+          <h2>继续排查其他网络项目</h2>
+          <div class="related-grid">
+            <a class="related-card" href="/routing"><strong>网站分流检测</strong><small>检查国内外与 AI 站点的实际解析 IP 与地区</small></a>
+            <a class="related-card" href="/webrtc"><strong>WebRTC 泄露检测</strong><small>检查浏览器 ICE 候选是否暴露真实公网 IP</small></a>
+            <a class="related-card" href="/dns"><strong>DNS 泄露检测</strong><small>确认域名解析出口是否与代理隧道一致</small></a>
+            <a class="related-card" href="/"><strong>多源公网 IP 查询面板</strong><small>查看 IPv4/IPv6、网络画像、地理位置与设备环境</small></a>
+          </div>
+        </section>
+
         <p class="article-note">测试请求由浏览器直接发往目标站点，本站不代理也不记录测试结果。</p>
       </article>
     </main>
@@ -90,5 +140,6 @@
       <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
     </footer>
   </div>
+  <script src="/subpage-tools.js" defer></script>
 </body>
 </html>

@@ -3,25 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>网站分流检测 — DNS 解析路径与 IP 归属地 | IP1234</title>
-  <meta name="description" content="网站分流检测通过 DNS over HTTPS 解析目标网站，比较不同网站返回的 IP 与归属地，帮助你观察 DNS 分流、CDN 调度与地理路由差异。">
+  <title>网站分流检测 — 在线检测 DNS 解析路径与 IP 归属地 | IP1234</title>
+  <meta name="description" content="免费在线网站分流检测工具，通过 DNS over HTTPS 实时解析 X、ChatGPT、OpenAI、Claude 等目标网站返回的 IP 与归属地，帮助你直观判断代理分流与 CDN 调度是否生效。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ip1234.cc/routing">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="IP1234">
-  <meta property="og:title" content="网站分流检测 — DNS 解析路径与 IP 归属地">
-  <meta property="og:description" content="比较不同网站返回的 IP 与归属地，观察 DNS 分流与 CDN 调度差异。">
+  <meta property="og:title" content="网站分流检测 — 在线检测 DNS 解析路径与 IP 归属地 | IP1234">
+  <meta property="og:description" content="实时比较不同网站返回的解析 IP 与归属地，直观判断代理分流与 CDN 调度差异。">
   <meta property="og:url" content="https://ip1234.cc/routing">
   <meta property="og:image" content="https://ip1234.cc/og.jpg">
+  <meta property="og:image:alt" content="IP1234 — 网站分流检测工具">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="网站分流检测 — 在线检测 DNS 解析路径与 IP 归属地 | IP1234">
+  <meta name="twitter:description" content="实时比较不同网站返回的解析 IP 与归属地，直观判断代理分流与 CDN 调度差异。">
+  <meta name="twitter:image" content="https://ip1234.cc/og.jpg">
+  <meta name="twitter:image:alt" content="IP1234 — 网站分流检测工具">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/pages.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "网站分流检测：看清不同网站走哪条路",
+        "description": "通过 DNS over HTTPS 实时解析目标网站返回的 IP 与归属地，帮助你观察 DNS 分流、CDN 调度与地理路由差异。",
+        "url": "https://ip1234.cc/routing",
+        "inLanguage": "zh-CN",
+        "image": "https://ip1234.cc/og.jpg",
+        "dateModified": "2026-12-25",
+        "author": { "@type": "Organization", "name": "IP1234", "url": "https://ip1234.cc/" },
+        "publisher": { "@type": "Organization", "name": "IP1234", "url": "https://ip1234.cc/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ip1234.cc/" },
+          { "@type": "ListItem", "position": 2, "name": "网站分流检测", "item": "https://ip1234.cc/routing" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
+<body data-tool="routing">
   <div class="site-shell">
+    <div class="ambient ambient-one"></div>
     <header class="topbar">
       <a class="brand" href="/" aria-label="IP1234 首页">
         <span class="brand-mark">I</span>
@@ -34,6 +66,9 @@
         <a href="/ping">网站延迟</a>
         <a href="/dns">DNS 泄露</a>
       </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" aria-label="切换明暗主题" title="切换主题">◐</button>
+      </div>
     </header>
 
     <main class="article-main">
@@ -41,8 +76,17 @@
       <div class="article-hero">
         <div class="article-eyebrow">DNS ROUTING CHECK</div>
         <h1>网站分流检测：看清不同网站走哪条路</h1>
-        <p class="lead">同一个网络访问不同网站时，DNS 可能返回完全不同地区的 IP。网站分流检测把解析结果和归属地摆在一起，帮助你判断当前的解析路径是否符合预期。</p>
+        <p class="lead">同一个网络访问不同网站时，DNS 可能返回完全不同地区的 IP。下方工具会实时通过 DNS over HTTPS 查询常用海外与 AI 站点的解析结果与归属地，帮助你直观确认当前分流路径是否符合预期。</p>
       </div>
+
+      <section class="subpage-tool-box" aria-label="在线网站分流检测工具">
+        <div class="subpage-tool-head">
+          <h2>实时网站分流检测</h2>
+          <button type="button" class="latency-testall" id="routingRefreshAll">↻ 全部重测</button>
+        </div>
+        <p class="subpage-tool-sub">所有查询均在浏览器本地直接发起，不经本站服务器，不记录任何查询日志。</p>
+        <div class="ipview-list" id="routingList"></div>
+      </section>
 
       <article class="article-body">
         <h2>什么是网站分流</h2>
@@ -52,7 +96,7 @@
         <p>页面会通过 DNS over HTTPS 查询一组常用网站的 A 记录，再结合 IP 归属地与 ASN 信息展示解析结果。整个过程由浏览器直接发起，不经过本站服务器。</p>
         <ul>
           <li>解析域名，拿到当前网络实际返回的 IP。</li>
-          <li>识别 IP 所属地区、运营商与自治系统。</li>
+          <li>识别 IP 所属地区、运营商与自治系统（ASN）。</li>
           <li>把多个网站的结果并列，观察是否存在明显的地区或线路差异。</li>
         </ul>
 
@@ -70,10 +114,16 @@
         <h2>隐私说明</h2>
         <p>解析请求在浏览器本地发出，本站不建立账户，也不记录查询内容与查询历史。页面展示结果仅供个人排查使用。</p>
 
-        <div class="article-cta">
-          <p>想看看当前网络的真实解析路径？</p>
-          <a href="/?tab=routing">打开网站分流检测 →</a>
-        </div>
+        <section class="related-tools" aria-label="其他检测工具">
+          <h2>继续排查其他网络项目</h2>
+          <div class="related-grid">
+            <a class="related-card" href="/webrtc"><strong>WebRTC 泄露检测</strong><small>检查浏览器 ICE 候选是否暴露真实公网 IP</small></a>
+            <a class="related-card" href="/dns"><strong>DNS 泄露检测</strong><small>确认域名解析出口是否与代理流量一致</small></a>
+            <a class="related-card" href="/ping"><strong>网站延迟测试</strong><small>多轮 HTTP 采样测量国内外站点真实连通耗时</small></a>
+            <a class="related-card" href="/"><strong>多源公网 IP 查询面板</strong><small>查看 IPv4/IPv6、网络画像、地理位置与设备环境</small></a>
+          </div>
+        </section>
+
         <p class="article-note">检测结果基于 DNS 与 IP 数据库估算，不能替代运营商级诊断或专业风控结论。</p>
       </article>
     </main>
@@ -90,5 +140,6 @@
       <p class="footer-copy">&copy; 2026 IP1234 (ip1234.cc) — 免费 IP 查询与网络工具站</p>
     </footer>
   </div>
+  <script src="/subpage-tools.js" defer></script>
 </body>
 </html>

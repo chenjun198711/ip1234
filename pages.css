@@ -1,32 +1,51 @@
-/* ===== 静态内容子页 ===== */
-.article-main { max-width: 920px; padding: 0 20px 72px; }
-.article-hero { padding: 62px 0 30px; }
-.article-eyebrow { margin-bottom: 18px; color: var(--green); font: 700 10px/1 ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
-.article-hero h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.04em; font-weight: 780; }
-.article-hero .lead { max-width: 720px; margin: 20px 0 0; color: var(--muted); font-size: 15px; line-height: 1.9; }
-.article-body { padding-top: 34px; border-top: 1px solid var(--line); }
-.article-body h2 { margin: 34px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+/* ===== 静态内容 + 在线工具合一子页 ===== */
+.article-main { max-width: 960px; padding: 0 20px 72px; }
+.article-hero { padding: 40px 0 24px; }
+.article-eyebrow { margin-bottom: 14px; color: var(--green); font: 700 10px/1 ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+.article-hero h1 { margin: 0; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 780; }
+.article-hero .lead { max-width: 760px; margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+
+/* 嵌入式实时检测工具面板 */
+.subpage-tool-box { margin: 8px 0 36px; padding: 20px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); }
+.subpage-tool-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.subpage-tool-head h2 { margin: 0; font-size: 16px; font-weight: 750; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+.subpage-tool-head h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.subpage-tool-sub { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+.article-body { padding-top: 30px; border-top: 1px solid var(--line); }
+.article-body h2 { margin: 32px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
 .article-body h2:first-child { margin-top: 0; }
 .article-body p, .article-body li { color: var(--muted); font-size: 14px; line-height: 1.95; }
 .article-body p { margin: 0 0 14px; }
 .article-body ul { margin: 0 0 14px; padding-left: 20px; }
 .article-body li { margin-bottom: 6px; }
 .article-body strong { color: var(--text); font-weight: 700; }
-.article-cta { margin-top: 38px; padding: 22px 24px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel); }
-.article-cta p { margin: 0 0 12px; }
-.article-cta a { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 14px; font-weight: 700; text-decoration: none; }
-.article-cta a:hover { color: var(--green-strong); }
-.article-note { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 12px; line-height: 1.8; }
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 22px; color: var(--muted-2); font-size: 11px; }
+.article-body a { color: var(--green); text-decoration: none; }
+.article-body a:hover { text-decoration: underline; }
+
+/* 相关工具互链卡片 */
+.related-tools { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); }
+.related-tools h2 { margin: 0 0 14px; font-size: 16px; font-weight: 750; }
+.related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.related-card { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-decoration: none; transition: 0.2s ease; }
+.related-card:hover { border-color: var(--green); transform: translateY(-2px); text-decoration: none; }
+.related-card strong { color: var(--text); font-size: 13px; }
+.related-card small { color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.article-cta { margin-top: 28px; padding: 20px 22px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.article-cta p { margin: 0; font-size: 13px; }
+.article-cta a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: var(--green); color: #05251a; font-size: 13px; font-weight: 750; text-decoration: none; }
+.article-cta a:hover { background: var(--green-strong); color: #ffffff; text-decoration: none; }
+.article-note { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 12px; line-height: 1.8; }
+
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; color: var(--muted-2); font-size: 11px; }
 .breadcrumb a { color: var(--muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--green); }
-.topbar nav a.is-current { color: var(--green); }
-.topbar nav a.is-current::after { content: ""; display: block; height: 2px; margin-top: 6px; background: var(--green); }
+.topbar nav a.is-current { color: var(--green); font-weight: 700; }
 
 @media (max-width: 760px) {
-  .topbar { height: auto; min-height: 76px; padding: 14px 16px; flex-wrap: wrap; gap: 12px; }
-  .topbar nav { gap: 14px; flex-wrap: wrap; }
-  .topbar nav a { font-size: 12px; }
-  .article-hero { padding-top: 42px; }
+  .article-hero { padding-top: 28px; }
+  .subpage-tool-box { padding: 14px; }
+  .related-grid { grid-template-columns: 1fr; }
   main.article-main { padding-bottom: 52px; }
 }

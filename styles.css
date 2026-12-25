@@ -63,7 +63,10 @@ a { color: inherit; }
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
-.ambient { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; opacity: 0.18; }
+.ambient { position: absolute; border-radius: 999px; filter: blur(90px); pointer-events: none; opacity: 0.14; }
+:root[data-theme="dark"] .ambient { opacity: 0.08; }
+:root[data-theme="dark"] .ambient-one { background: #10b981; }
+:root[data-theme="dark"] .ambient-two { background: #0f766e; }
 .ambient-one { width: 420px; height: 420px; background: #29d88e; top: 40px; right: -180px; }
 .ambient-two { width: 320px; height: 320px; background: #2b9c77; top: 760px; left: -230px; opacity: 0.12; }
 
@@ -94,9 +97,9 @@ a { color: inherit; }
 .brand > span:last-child { display: flex; flex-direction: column; }
 .brand strong { font-size: 15px; letter-spacing: 0.18em; }
 .brand small { margin-top: 3px; color: var(--muted-2); font: 600 8px/1 ui-monospace, monospace; letter-spacing: 0.15em; }
-.topbar nav { display: flex; gap: 36px; }
-.topbar nav a { color: var(--muted); text-decoration: none; font-size: 13px; transition: 0.2s ease; }
-.topbar nav a:hover { color: var(--green); }
+.topbar nav { display: flex; align-items: center; gap: 36px; }
+.topbar nav a, .topbar nav .nav-link-btn { color: var(--muted); text-decoration: none; font-size: 13px; transition: 0.2s ease; border: 0; background: none; padding: 0; cursor: pointer; }
+.topbar nav a:hover, .topbar nav .nav-link-btn:hover { color: var(--green); }
 .top-actions { display: flex; align-items: center; gap: 10px; }
 .live-pill { display: inline-flex; gap: 8px; align-items: center; padding: 9px 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; font-size: 11px; background: var(--panel); }
 .live-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-dim); animation: pulse 2s infinite; }
@@ -341,8 +344,9 @@ footer > a:hover { color: var(--green); }
 .ipview-toggle input:checked + .toggle-track::after { transform: translateX(14px); background: var(--green); }
 .toggle-label { color: var(--muted); font-size: 10px; white-space: nowrap; }
 
-.ipview-tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
-.ipview-tab { position: relative; padding: 10px 16px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s ease; }
+.ipview-tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--line); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.ipview-tabs::-webkit-scrollbar { display: none; }
+.ipview-tab { position: relative; flex-shrink: 0; white-space: nowrap; padding: 10px 16px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s ease; }
 a.ipview-tab { display: inline-block; text-decoration: none; }
 .ipview-tab::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: transparent; transition: 0.2s ease; }
 .ipview-tab:hover { color: var(--text); }
@@ -414,7 +418,10 @@ a.ipview-tab { display: inline-block; text-decoration: none; }
 .latency-time.fail { color: var(--red); }
 
 @media (max-width: 900px) {
-  .topbar nav { display: none; }
+  .topbar { height: auto; min-height: 74px; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .topbar nav { order: 3; width: 100%; display: flex; gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 8px; border-top: 1px solid var(--line); }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a, .topbar nav .nav-link-btn { flex-shrink: 0; white-space: nowrap; font-size: 12px; }
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 38px; padding: 56px 0 48px; }
   .hero-copy > p { max-width: 650px; }
   .ip-spotlight { max-width: 650px; }

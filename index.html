@@ -180,7 +180,7 @@
         <a href="#overview">IP 概览</a>
         <a href="#network">网络画像</a>
         <a href="#device">设备环境</a>
-        <a href="#" id="aboutLink">关于</a>
+        <button type="button" class="nav-link-btn" id="aboutLink">关于</button>
       </nav>
       <div class="top-actions">
         <span class="live-pill"><i></i> 服务在线</span>
@@ -390,7 +390,7 @@
       <section class="faq-panel" aria-labelledby="faqTitle">
         <div class="vps-head"><h2 id="faqTitle">常见问题</h2></div>
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item" open>
             <summary>IP 查询结果准确吗？</summary>
             <p>结果来自第三方 IP 数据库，国家与城市级定位通常可靠，但街道级坐标只是估算，不能用于精确定位或个人身份判断。</p>
           </details>
@@ -551,7 +551,9 @@
     $("mapEmpty").hidden = true; $("mapFrame").hidden = false;
     $("mapCoord").textContent = `${lat.toFixed(2)} / ${lon.toFixed(2)}`;
     $("mapLabel").textContent = `${data.city || "未知城市"} · 仅供参考`;
-    $("map").src = `https://www.openstreetmap.org/export/embed.html?bbox=${lon-.12}%2C${lat-.07}%2C${lon+.12}%2C${lat+.07}&layer=mapnik&marker=${lat}%2C${lon}`;
+    const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lon-.12}%2C${lat-.07}%2C${lon+.12}%2C${lat+.07}&layer=mapnik&marker=${lat}%2C${lon}`;
+    clearTimeout(updateMap.timer);
+    updateMap.timer = setTimeout(() => { $("map").src = mapUrl; }, 450);
   }
 
   function updateTools(ip) {
